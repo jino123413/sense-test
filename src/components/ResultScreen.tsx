@@ -3,6 +3,9 @@ import { TestResult, TestMode } from '../types';
 import { MODE_INFO } from '../data/sense-levels';
 import { EyeIcon } from './BrandIcons';
 import { LevelGuideModal } from './LevelGuideModal';
+import BannerAd from './BannerAd';
+
+const BANNER_AD_GROUP_ID = 'ait.v2.live.7f5b26cc507649e9';
 
 interface Props {
   result: TestResult;
@@ -118,6 +121,11 @@ export function ResultScreen({ result, onRetry, onOtherMode, onProfile }: Props)
         <button className="btn-secondary" onClick={onOtherMode}>
           다른 모드
         </button>
+      </div>
+
+      {/* Banner Ad */}
+      <div style={{ margin: '16px 0' }}>
+        <BannerAd adGroupId={BANNER_AD_GROUP_ID} />
       </div>
 
       {/* Profile */}
